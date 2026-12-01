@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eff1"><title>Внутренние сети · Дом Даши</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./viewer.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body>
+<header><div class="project"><span class="glyph" aria-hidden="true">⌂</span>Дом Даши</div><div class="heading"><h1>Внутренние сети</h1><span>Водоснабжение и канализация</span></div><div class="issue">Для согласования</div></header>
+<main>
+<aside id="panel" aria-label="Настройки отображения"><section id="opacity-block"><label for="transparency">Видимость конструкций</label><div class="opacity-row"><input id="transparency" type="range" min="1" max="100" step="1" value="10"><output id="alpha">10 %</output></div></section><section><div class="section-title"><h2>Маршрут</h2><button id="reset-route" class="link" hidden>Сбросить</button></div><label for="fixture">Прибор</label><select id="fixture"><option value="">Все приборы</option></select><div id="route-types"></div></section>
+<section><h2>Сети</h2><div id="nets"></div></section>
+<section><h2>Окружение</h2><div id="layers"></div></section>
+<section id="clip-controls"><h2>Сечение</h2><label for="cut">Секущая плоскость</label><select id="cut"><option value="">Без сечения</option><option value="y">Горизонтальная</option><option value="z">Вдоль шкафа</option><option value="x">Поперёк шкафа</option></select><div class="cut-values" hidden><label for="offset" id="cut-label">Положение</label><output id="cut-measure"></output><input id="offset" type="range" min="0" max="1000" value="500"><button id="flip" class="link">Поменять сторону</button></div></section>
+<p class="datum"><b>±0,000</b> — верх настила</p></aside>
+<div id="work"><div id="navstrip"><div class="modes" aria-label="Режим просмотра"><button id="mode-eng" aria-pressed="true">Инженерка</button><button id="mode-con" aria-pressed="false">Конструкции</button></div><nav id="scenes" aria-label="Виды модели"></nav></div>
+<div id="viewport" aria-label="Интерактивная модель внутренних сетей">
+<div id="canvas-host"></div>
+<div id="labels" aria-hidden="true"></div>
+<div class="camera-controls"><button id="dimensions" aria-pressed="false" title="Показать отметки деталей">Отметки</button><button id="fit" title="Вписать модель в окно">Вписать</button><button id="plan" title="Чередовать план и объёмный вид">План</button><button id="settings" aria-expanded="false" aria-controls="panel">Слои&nbsp; ▾</button></div>
+<div id="info" hidden><div class="info-heading"><span id="part-group"></span><button id="close" aria-label="Снять выбор">×</button></div><h3 id="part-name"></h3><div id="part-route"></div><dl id="readout"></dl><p hidden id="condition"></p><div class="part-actions"><button id="part-fit" class="link">Приблизить деталь</button><button id="share-part" class="link">Ссылка на деталь</button></div></div>
+<div id="status" role="status">Загрузка модели…</div>
+<div id="scale"><span></span><b></b></div></div>
+<footer><span id="asset-loading" role="status" hidden></span><span id="current">Технический шкаф</span><span class="hint">Поворот — перетаскивание · Масштаб — колесо · Деталь — нажатие</span><span class="touch-hint">Поворот одним пальцем · Масштаб двумя</span></footer>
+</div></main>
+<script type="module" src="./viewer.js"></script>
+</body></html>

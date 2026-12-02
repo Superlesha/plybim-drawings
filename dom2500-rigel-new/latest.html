@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head><script id="engineering-route">
+const locationForTab = new URL(location.href);
+if (location.protocol !== 'file:' && ['plumbing','air_conditioning'].includes(locationForTab.searchParams.get('stage')) && !locationForTab.searchParams.has('full')) {
+  locationForTab.pathname=locationForTab.pathname.replace(/latest\.html$/, 'engineering.html');
+  location.replace(locationForTab.href);
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Цифровой чертёж — просмотр модели</title>
@@ -975,11 +981,19 @@ window.rhTabletPanelScroll = function (panel) {
 .rh-ruler-result .rh-note{font-size:11px}
 .rh-ruler-panel>[data-rh-action="ruler.clear"]{width:100%;margin-top:6px}
 @media(max-width:600px){.rh-ruler-panel{right:64px;bottom:80px;width:calc(100% - 80px);max-width:360px;max-height:44%}.rh-ruler-prompt{min-height:0}}
+</style><style id="project-tabs-style">
+.project-tabs{display:inline-flex;align-items:stretch;order:2;flex:0 0 auto;overflow:hidden;border:1px solid var(--hairline);border-radius:5px;background:var(--paper);box-shadow:var(--shadow-1);font:500 14px/1.2 var(--font-ui)}
+.project-tabs a{display:grid;place-items:center;min-height:40px;padding:0 13px;color:var(--ink-2);text-decoration:none}
+.project-tabs a+a{border-left:1px solid var(--hairline)}
+.project-tabs a:hover{background:var(--surface)}
+.project-tabs a[aria-current=page]{background:var(--stamp-tint);color:var(--stamp);box-shadow:inset 0 -2px var(--stamp)}
+.project-tabs a:focus-visible{outline:2px solid var(--stamp);outline-offset:-3px}
+@media(max-width:720px){.project-tabs a{min-height:36px;padding:0 10px}}
 </style></head>
 <body>
 <div id="canvas-wrap"></div>
 <!-- T13b: оболочка на четыре стороны. Что куда -- таблица LAYOUT в core.js. -->
-<div id="rh-top-left" class="rh-slot"><div id="toolbar"></div></div>
+<div id="rh-top-left" class="rh-slot"><div id="toolbar"></div><nav class="project-tabs" aria-label="Раздел модели"><a href="latest.html" aria-current="page">Дом</a><a href="engineering.html">Инженерка</a></nav></div>
 <div id="rh-top-right" class="rh-slot">
   <div id="rh-cube-slot"></div>
   <div id="rh-right-band" class="rh-band"><div class="rh-band__mid">
